@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Source in the Real World - Linux</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url("../bg.jpg") repeat-y center top;
+            background-size: 100% auto;
+            font-family: Arial, sans-serif;
+            color: #eee;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        nav {
+            width: 100%;
+            background-color: chocolate;
+            display: flex;
+            align-items: center;
+            padding: 8px 20px;
+            box-sizing: border-box;
+        }
+
+        nav img {
+            height: 40px;
+            margin-right: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+            row-gap: 6px;
+        }
+
+        nav ul li a {
+            color: black;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .nav-label {
+            color: #3b2a18;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-sep {
+            color: #3b2a18;
+            opacity: 0.6;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: darkslateblue;
+        }
+
+        .content-box {
+            width: 60%;
+            margin: 40px auto;
+            background: #eee;
+            padding: 25px;
+            border-radius: 12px;
+            box-sizing: border-box;
+            color: black;
+        }
+
+        .content-box h1 {
+            color: chocolate;
+            margin-top: 0;
+        }
+
+        .content-box h2 {
+            color: darkslateblue;
+            margin-top: 25px;
+        }
+
+        .content-box ul {
+            line-height: 1.8;
+        }
+
+        .grid {
+            width: 80%;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .grid-box {
+            background: #eee;
+            padding: 20px;
+            border-radius: 10px;
+            color: black;
+        }
+
+        .grid-box h3 {
+            color: chocolate;
+            margin-top: 0;
+        }
+
+        .section-title {
+            color: chocolate;
+            margin-top: 0;
+        }
+
+        .subtle {
+            color: #333;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #e6e6e6;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: "Courier New", monospace;
+            overflow-x: auto;
+        }
+
+        .command-card code {
+            display: inline-block;
+            background: #2a2a2a;
+            color: #f6f6f6;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: "Courier New", monospace;
+        }
+
+        .terminal-window {
+            background: #1e1e1e;
+            color: #e6e6e6;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #2f2f2f;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .terminal-header {
+            background: #2b2b2b;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #3b3b3b;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-red {
+            background: #ff5f56;
+        }
+
+        .dot-yellow {
+            background: #ffbd2e;
+        }
+
+        .dot-green {
+            background: #27c93f;
+        }
+
+        .terminal-title {
+            margin-left: 8px;
+            color: #d6d6d6;
+            font-size: 0.9rem;
+        }
+
+        .terminal-body {
+            padding: 14px;
+            min-height: 220px;
+            max-height: 320px;
+            overflow-y: auto;
+            font-family: "Courier New", monospace;
+            font-size: 0.95rem;
+        }
+
+        .terminal-line {
+            margin-bottom: 8px;
+            white-space: pre-wrap;
+        }
+
+        .terminal-input-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px 16px;
+            font-family: "Courier New", monospace;
+            border-top: 1px solid #3b3b3b;
+            background: #1b1b1b;
+        }
+
+        .prompt {
+            color: #8fd18f;
+        }
+
+        .terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #e6e6e6;
+            font-family: "Courier New", monospace;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .error-line {
+            color: #ff9999;
+        }
+
+        .hint-line {
+            color: #ffd89c;
+        }
+
+        .activity-steps {
+            line-height: 1.8;
+        }
+
+        .activity-steps code {
+            background: #222;
+            color: #f3f3f3;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: "Courier New", monospace;
+        }
+
+
+        .banner {
+            margin: auto;
+            width: 80%;
+            border-radius: 12px;
+            background: #eee;
+            padding: 60px 20px;
+            text-align: center;
+            box-sizing: border-box;
+            color: black;
+            font-size: 1.5rem;
+        }
+
+        .banner strong {
+            color: chocolate;
+        }
+
+        .top-banner {
+            width: 100%;
+            height: 26vh;
+            background: url("../banBg.png") center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: auto;
+            filter: drop-shadow(0 0 6px rgba(139, 69, 19, 0.6));
+        }
+
+        footer {
+            background: darkslateblue;
+            color: #eee;
+            padding: 40px 20px;
+            display: flex;
+        }
+
+        footer h2 {
+            color: chocolate;
+            font-size: 1.6rem;
+            margin-top: 0;
+        }
+
+        @media (max-width: 600px) {
+            footer {
+                flex-direction: column;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .content-box {
+                width: 90%;
+            }
+            nav ul {
+                gap: 12px;
+            }
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid chocolate;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-banner">
+        <img class="hero-logo" src="../mainLogo.png" alt="Linux Day Logo">
+    </div>
+    <nav>
+        <a href="../index.html">
+            <img src="../logo.png" alt="Site Logo">
+        </a>
+        <ul>
+            <li class="nav-label">Theory</li>
+            <li><a href="page1.html">Biography</a></li>
+            <li><a href="page2.html">The ideology</a></li>
+            <li><a href="page3.html">Comparison</a></li>
+            <li><a href="page4.html">The Variety</a></li>
+            <li><a href="page5.html">Uses</a></li>
+            <li><a href="#linux">Linux</a></li>
+            <li><a href="#open-source">Open Source</a></li>
+            <li class="nav-sep">|</li>
+            <li class="nav-label">Terminal</li>
+            <li><a href="#terminal">Terminal</a></li>
+            <li><a href="#commands">Commands</a></li>
+            <li><a href="#try-it">Try it</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-box" id="linux">
+        <h1 class="section-title">Linux and Its Terminal</h1>
+        <p>Linux is a free and open source operating system kernel. When it is combined with tools and a desktop, it becomes a full operating system called a distribution (distro).</p>
+        <p class="subtle">Linux is important in IT because it is stable, secure, and easy to automate. Many companies use it to run servers and cloud services.</p>
+        <h2>Why Linux matters in IT</h2>
+        <ul>
+            <li><strong>Reliability:</strong> Systems can run for months without rebooting.</li>
+            <li><strong>Security:</strong> Permissions and open code help reduce risks.</li>
+            <li><strong>Freedom:</strong> You can study, modify, and share the software.</li>
+            <li><strong>Automation:</strong> The terminal makes repetitive tasks fast.</li>
+        </ul>
+    </div>
+
+    <div class="banner">Where Linux is used in real life</div>
+
+    <div class="grid">
+        <div class="grid-box">
+            <h3>Servers</h3>
+            <p>Most websites and online services run on Linux because it is stable and efficient.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Cybersecurity</h3>
+            <p>Security professionals use Linux tools for testing, monitoring, and defense.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Programming</h3>
+            <p>Developers like Linux because it is fast, flexible, and has powerful tools.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Cloud Systems</h3>
+            <p>Platforms like AWS and Google Cloud rely on Linux to run virtual machines.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Embedded Devices</h3>
+            <p>Routers, smart TVs, and small devices often run lightweight Linux.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Supercomputers</h3>
+            <p>Linux powers the fastest computers used in science and research.</p>
+        </div>
+    </div>
+
+    <div class="content-box" id="open-source">
+        <h2 class="section-title">What open source means</h2>
+        <p>Open source means the code is public. Anyone can read it, learn from it, and improve it. This creates trust and fast innovation.</p>
+        <div class="grid" style="width: 100%; margin: 20px 0;">
+            <div class="grid-box">
+                <h3>Advantages of open source</h3>
+                <ul>
+                    <li>Transparent: bugs can be found quickly.</li>
+                    <li>Flexible: you can customize the system.</li>
+                    <li>Community support: many people share solutions.</li>
+                </ul>
+            </div>
+            <div class="grid-box">
+                <h3>Compared to proprietary systems</h3>
+                <ul>
+                    <li>Closed code cannot be inspected.</li>
+                    <li>Licenses can be expensive.</li>
+                    <li>Users have fewer options to modify the system.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box" id="terminal">
+        <h2 class="section-title">Terminal experience</h2>
+        <p>The terminal is a text-based interface where you control the system with commands. It is quick, precise, and powerful.</p>
+        <p class="subtle">Why it is useful: you can automate tasks, manage servers remotely, and solve problems faster.</p>
+        <div class="code-block">student@linux-day:~$ ls
+Documents  Projects  linux-day.txt</div>
+    </div>
+
+    <div class="grid" id="commands">
+        <div class="grid-box command-card">
+            <h3><code>pwd</code></h3>
+            <p>Shows the current folder path.</p>
+        </div>
+        <div class="grid-box command-card">
+            <h3><code>ls</code></h3>
+            <p>Lists files and folders in the current directory.</p>
+        </div>
+        <div class="grid-box command-card">
+            <h3><code>cd</code></h3>
+            <p>Changes the current directory (example: <code>cd Projects</code>).</p>
+        </div>
+        <div class="grid-box command-card">
+            <h3><code>mkdir</code></h3>
+            <p>Creates a new folder (example: <code>mkdir linux_day</code>).</p>
+        </div>
+        <div class="grid-box command-card">
+            <h3><code>touch</code></h3>
+            <p>Creates a new file (example: <code>touch notes.txt</code>).</p>
+        </div>
+        <div class="grid-box command-card">
+            <h3><code>cat</code></h3>
+            <p>Reads the content of a file (example: <code>cat linux-day.txt</code>).</p>
+        </div>
+        <div class="grid-box command-card">
+            <h3><code>clear</code></h3>
+            <p>Clears the terminal screen.</p>
+        </div>
+    </div>
+
+    <div class="content-box" id="try-it">
+        <h2 class="section-title">Try it: mini terminal</h2>
+        <p>Type a command and press Enter. Try <strong>help</strong> to see all commands.</p>
+        <div class="terminal-window" role="region" aria-label="Terminal simulator">
+            <div class="terminal-header">
+                <span class="terminal-dot dot-red"></span>
+                <span class="terminal-dot dot-yellow"></span>
+                <span class="terminal-dot dot-green"></span>
+                <span class="terminal-title">student@linux-day:~</span>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+                <div class="terminal-line hint-line">Welcome! Type <strong>help</strong> to see available commands.</div>
+            </div>
+            <div class="terminal-input-line">
+                <span class="prompt" id="terminalPrompt">student@linux-day:~$</span>
+                <input class="terminal-input" id="terminalInput" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal input" />
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box" id="activity">
+        <h2 class="section-title">What visitors can try</h2>
+        <ol class="activity-steps">
+            <li>Open the terminal.</li>
+            <li>Check the current folder with <code>pwd</code>.</li>
+            <li>List files with <code>ls</code>.</li>
+            <li>Create a folder with <code>mkdir linux_day</code>.</li>
+            <li>Create a file with <code>touch notes.txt</code>.</li>
+            <li>Read a file with <code>cat linux-day.txt</code>.</li>
+        </ol>
+    </div>
+
+    <div class="content-box" id="communication">
+        <h2 class="section-title">Short explanation for the stand</h2>
+        <div class="highlight-box">
+            Linux is an open source operating system used in many professional environments. The terminal allows users to control the system using commands. With a few simple commands, we can move between folders, create files and manage the computer more directly.
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h1>The Impact of Linux and Open Source Beyond Desktop</h1>
+        <p>While Linux may not dominate the desktop market, its influence extends far beyond personal computers. Today, Linux and open source software power the majority of the digital infrastructure that runs our modern world.</p>
+        
+        <h2>Where is Linux Found Today?</h2>
+        <ul>
+            <li><strong>Smartphones:</strong> Android, the world's most popular mobile OS, is built on the Linux kernel</li>
+            <li><strong>Web Servers:</strong> Over 96% of the world's top 1 million web servers run on Linux</li>
+            <li><strong>Supercomputers:</strong> 100% of the world's top 500 supercomputers use Linux</li>
+            <li><strong>IoT Devices:</strong> Smart TVs, routers, smartwatches, and home automation systems</li>
+            <li><strong>Cloud Computing:</strong> Major cloud platforms like AWS, Google Cloud, and Azure rely heavily on Linux</li>
+            <li><strong>Automotive:</strong> Tesla, Toyota, and other manufacturers use Linux in their vehicles</li>
+        </ul>
+
+        <div class="highlight-box">
+            <h2 style="margin-top: 0;">Focus: Android and the Linux Kernel</h2>
+            <p><strong>Android</strong> is the perfect example of Linux's real-world success. As the operating system running on over 70% of smartphones worldwide, Android demonstrates the power and versatility of open source.</p>
+            
+            <p><strong>What does "based on the Linux kernel" mean?</strong></p>
+            <p>The kernel is the core component of an operating system that manages hardware resources and enables communication between software and hardware. Android uses a modified version of the Linux kernel as its foundation, which means:</p>
+            <ul>
+                <li>It inherits Linux's stability, security, and hardware compatibility</li>
+                <li>Google built Android's unique features on top of this solid foundation</li>
+                <li>Developers can access low-level system functions through the kernel</li>
+                <li>The open source nature allows manufacturers to customize it for different devices</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="banner">
+        <strong>Key Question:</strong> If all the code that powers the internet (servers, cloud) is open source, how does the IT industry manage to generate billions of dollars in profit?
+    </div>
+
+    <div class="grid">
+        <div class="grid-box">
+            <h3>Service-Based Revenue</h3>
+            <p>Companies like Red Hat (acquired by IBM for $34 billion) don't sell the software itself, but provide enterprise support, training, consulting, and certification services.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Cloud Infrastructure</h3>
+            <p>While the underlying Linux OS is free, companies like Amazon (AWS), Microsoft (Azure), and Google charge for computing power, storage, and managed services built on top of open source.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Dual Licensing Model</h3>
+            <p>Some companies offer open source versions with basic features, while charging for enterprise editions with advanced capabilities, guarantees, and support.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Ecosystem Value</h3>
+            <p>Open source creates value through customization, integration, and complementary products. Companies profit by selling hardware, proprietary add-ons, or specialized implementations.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="col" style="flex: 2;">
+            <h2>The Open Source Economy</h2>
+            <p>Open source has proven that "free software" doesn't mean "no profit." Instead, it has created new business models based on service, support, and innovation. The IT industry generates billions not by restricting access to code, but by providing value, expertise, and reliable infrastructure around that code.</p>
+            <p><em>Presented by: BRESCIA - GIANOTTI G. - LOTITO</em></p>
+        </div>
+
+        <div class="col" style="flex: 1;">
+            <h2>Key Takeaways</h2>
+            <p>✓ Linux powers most of the internet</p>
+            <p>✓ Android brings Linux to billions</p>
+            <p>✓ Open source enables innovation</p>
+            <p>✓ Profit comes from services, not code</p>
+        </div>
+    </footer>
+
+    <script>
+        const terminalBody = document.getElementById("terminalBody");
+        const terminalInput = document.getElementById("terminalInput");
+        const terminalPrompt = document.getElementById("terminalPrompt");
+
+        const fileSystem = {
+            "/home/student": {
+                dirs: ["Documents", "Projects"],
+                files: {
+                    "linux-day.txt": "Linux Day is about open source and the terminal.",
+                },
+            },
+            "/home/student/Documents": {
+                dirs: [],
+                files: {
+                    "notes.txt": "My first notes in Linux.",
+                },
+            },
+            "/home/student/Projects": {
+                dirs: ["linux_day"],
+                files: {},
+            },
+            "/home/student/Projects/linux_day": {
+                dirs: [],
+                files: {
+                    "README.txt": "Welcome to the linux_day project.",
+                },
+            },
+        };
+
+        let currentDir = "/home/student";
+
+        const commands = ["pwd", "ls", "cd", "mkdir", "touch", "cat", "clear", "help"];
+
+        const setPrompt = () => {
+            terminalPrompt.textContent = `student@linux-day:${currentDir.replace("/home/student", "~")}$`;
+        };
+
+        const printLine = (text, className) => {
+            const line = document.createElement("div");
+            line.className = `terminal-line${className ? " " + className : ""}`;
+            line.textContent = text;
+            terminalBody.appendChild(line);
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        };
+
+        const showCommand = (commandText) => {
+            printLine(`${terminalPrompt.textContent} ${commandText}`);
+        };
+
+        const handlePwd = () => {
+            printLine(currentDir);
+        };
+
+        const handleLs = () => {
+            const node = fileSystem[currentDir];
+            const items = [...node.dirs, ...Object.keys(node.files)];
+            printLine(items.join("  "));
+        };
+
+        const resolvePath = (inputPath) => {
+            if (!inputPath || inputPath === "~") {
+                return "/home/student";
+            }
+            if (inputPath.startsWith("/")) {
+                return inputPath.replace(/\/$/, "");
+            }
+            if (inputPath === "..") {
+                if (currentDir === "/home/student") {
+                    return currentDir;
+                }
+                return currentDir.split("/").slice(0, -1).join("/");
+            }
+            return `${currentDir}/${inputPath}`.replace(/\/$/, "");
+        };
+
+        const handleCd = (target) => {
+            const nextPath = resolvePath(target);
+            if (fileSystem[nextPath]) {
+                currentDir = nextPath;
+                setPrompt();
+            } else {
+                printLine(`cd: ${target}: No such file or directory`, "error-line");
+            }
+        };
+
+        const handleMkdir = (name) => {
+            if (!name) {
+                printLine("mkdir: missing folder name", "error-line");
+                return;
+            }
+            const node = fileSystem[currentDir];
+            if (node.dirs.includes(name) || node.files[name]) {
+                printLine(`mkdir: cannot create directory '${name}': File exists`, "error-line");
+                return;
+            }
+            node.dirs.push(name);
+            const newPath = `${currentDir}/${name}`;
+            fileSystem[newPath] = { dirs: [], files: {} };
+        };
+
+        const handleTouch = (name) => {
+            if (!name) {
+                printLine("touch: missing file name", "error-line");
+                return;
+            }
+            const node = fileSystem[currentDir];
+            if (!node.files[name]) {
+                node.files[name] = "";
+            }
+        };
+
+        const handleCat = (name) => {
+            if (!name) {
+                printLine("cat: missing file name", "error-line");
+                return;
+            }
+            const node = fileSystem[currentDir];
+            if (node.files[name] !== undefined) {
+                printLine(node.files[name] || "(empty file)");
+                return;
+            }
+            printLine(`cat: ${name}: No such file`, "error-line");
+        };
+
+        const handleHelp = () => {
+            printLine(`Available commands: ${commands.join(", ")}`);
+        };
+
+        const handleClear = () => {
+            terminalBody.innerHTML = "";
+        };
+
+        const handleCommand = (input) => {
+            const trimmed = input.trim();
+            if (!trimmed) {
+                return;
+            }
+
+            showCommand(trimmed);
+
+            const [command, ...args] = trimmed.split(" ");
+            const argument = args.join(" ");
+
+            switch (command) {
+                case "pwd":
+                    handlePwd();
+                    break;
+                case "ls":
+                    handleLs();
+                    break;
+                case "cd":
+                    handleCd(argument);
+                    break;
+                case "mkdir":
+                    handleMkdir(argument);
+                    break;
+                case "touch":
+                    handleTouch(argument);
+                    break;
+                case "cat":
+                    handleCat(argument);
+                    break;
+                case "clear":
+                    handleClear();
+                    break;
+                case "help":
+                    handleHelp();
+                    break;
+                default:
+                    printLine(`${command}: command not found. Type 'help' to see commands.`, "error-line");
+            }
+        };
+
+        terminalInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                const value = terminalInput.value;
+                terminalInput.value = "";
+                handleCommand(value);
+            }
+        });
+
+        setPrompt();
+    </script>
+
+</body>
+</html>

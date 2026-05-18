@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Linux Distros</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            /* Assicurati di avere un'immagine chiamata bg.jpg nella stessa cartella */
+            background: url("../bg.jpg") repeat-y center top;
+            background-size: 100% auto;
+            font-family: Arial, sans-serif;
+            color: #eee;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        nav {
+            width: 100%;
+            background-color: chocolate;
+            display: flex;
+            align-items: center;
+            padding: 8px 20px;
+            box-sizing: border-box;
+        }
+
+        nav img {
+            height: 40px;
+            margin-right: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+            row-gap: 6px;
+        }
+
+        nav ul li a {
+            color: black;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .nav-label {
+            color: #3b2a18;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-sep {
+            color: #3b2a18;
+            opacity: 0.6;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: darkslateblue;
+        }
+
+        .content-box {
+            width: 60%;
+            margin: 40px auto;
+            background: #eee;
+            padding: 25px;
+            border-radius: 12px;
+            box-sizing: border-box;
+            color: black;
+        }
+
+        .grid {
+            width: 80%;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .grid-box {
+            background: #eee;
+            padding: 20px;
+            border-radius: 10px;
+            color: black;
+        }
+
+        .banner {
+            width: 75%;
+            margin: auto;
+            border-radius: 12px;
+            background: #eee;
+            padding: 60px 20px;
+            text-align: center;
+            box-sizing: border-box;
+            color: black;
+            font-size: 1.5rem;
+        }
+
+        .top-banner {
+            width: 100%;
+            height: 26vh;
+            background: url("../banBg.png") center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: auto;
+            filter: drop-shadow(0 0 6px rgba(139, 69, 19, 0.6));
+        }
+
+        footer {
+            background: darkslateblue;
+            color: #eee;
+            padding: 40px 20px;
+            display: flex;
+        }
+
+        footer h2 {
+            color: chocolate;
+            font-size: 1.6rem;
+            margin-top: 0;
+        }
+
+        @media (max-width: 600px) {
+            footer {
+                flex-direction: column;
+            }
+            .grid {
+                grid-template-columns: 1fr; /* Fa diventare la griglia a una colonna su schermi piccoli */
+            }
+            .content-box {
+                width: 90%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        <img class="hero-logo" src="../mainLogo.png" alt="Linux Day Logo">
+    </div>
+
+    <nav>
+        <a href="../index.html">
+            <img src="../logo.png" alt="Site Logo">
+        </a>
+        <ul>
+            <li class="nav-label">Theory</li>
+            <li><a href="page1.html">Biography</a></li>
+            <li><a href="page2.html">The ideology</a></li>
+            <li><a href="page3.html">Comparison</a></li>
+            <li><a href="page4.html">The variety</a></li>
+            <li><a href="page5.html">Uses</a></li>
+            <li><a href="page5.html#linux">Linux</a></li>
+            <li><a href="page5.html#open-source">Open Source</a></li>
+            <li class="nav-sep">|</li>
+            <li class="nav-label">Terminal</li>
+            <li><a href="page5.html#terminal">Terminal</a></li>
+            <li><a href="page5.html#commands">Commands</a></li>
+            <li><a href="page5.html#try-it">Try it</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-box">
+        <h1>What is a Linux "Distribution"?</h1>
+        <p>
+            Technically, <strong>Linux</strong> refers only to the "kernel," the core component that manages hardware. On its own, it is unusable for a typical user.
+        </p>
+        <p>
+            A <strong>Distribution (Distro)</strong> is the complete car: it packages the kernel with a desktop environment, system utilities, and a package manager. It turns the raw code into a usable operating system.
+        </p>
+    </div>
+
+    <div class="banner">
+        <b>Famous Distributions and Their Purposes</b>
+    </div>
+
+    <div class="grid">
+        <div class="grid-box">
+            <h3>1. Debian</h3>
+            <p><strong>Purpose:</strong> The universal and free operating system. Focuses on stability.</p>
+            <p><strong>Characteristics:</strong> It is the "mother" of many other distros (including Ubuntu). The software is not the newest, but it is extremely stable and widely used on servers.</p>
+        </div>
+
+        <div class="grid-box">
+            <h3>2. Ubuntu</h3>
+            <p><strong>Purpose:</strong> "Linux for human beings." Brings the power of Debian to the average user.</p>
+            <p><strong>Characteristics:</strong> The most famous distro. Backed by Canonical, it has a huge community and is excellent for both desktop and cloud use.</p>
+        </div>
+
+        <div class="grid-box">
+            <h3>3. Fedora</h3>
+            <p><strong>Purpose:</strong> Innovation. It is the testing ground for new technologies for Red Hat Enterprise.</p>
+            <p><strong>Characteristics:</strong> Always offers the latest kernel and software versions. Ideal for developers and enthusiasts who want the future of Linux today.</p>
+        </div>
+
+        <div class="grid-box">
+            <h3>Recommendation: Linux Mint</h3>
+            <p>
+                <strong>Why for beginners?</strong> It has a familiar interface (similar to Windows 7/10) with a Start menu and taskbar.
+                It comes with all media codecs and drivers pre-installed, so it works "out of the box" without needing complex setup.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="col" style="flex: 2;">
+            <h2>Summary</h2>
+            <p>Linux is not a single system but a family of distributions. From the stability of Debian to the innovation of Fedora, there is a version for everyone.</p>
+            <p><em>Presented by: Mocro_Polito, Spidi.Gonzalez e Baby_Iaco17</em></p>
+        </div>
+
+        <div class="col" style="flex: 1;">
+            <h2>Key Takeaways</h2>
+            <p>- <strong>Distro:</strong> Kernel + Software + Desktop.</p>
+            <p>- <strong>Ubuntu:</strong> Best for general use.</p>
+            <p>- <strong>Fedora:</strong> Best for developers.</p>
+            <p>- <strong>Mint:</strong> Best for beginners.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
+
