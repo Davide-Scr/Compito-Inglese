@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Open Source in the Real World - Linux</title>
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/png" href="../logo.png">
 
     <style>
         body {
             margin: 0;
             padding: 0;
-            background: url("bg.jpg") repeat-y center top;
+            background: url("../bg.jpg") repeat-y center top;
             background-size: 100% auto;
             font-family: Arial, sans-serif;
             color: #eee;
@@ -40,12 +40,28 @@
             gap: 20px;
             margin: 0;
             padding: 0;
+            flex-wrap: wrap;
+            row-gap: 6px;
         }
 
         nav ul li a {
             color: black;
             font-weight: bold;
             transition: 0.2s;
+        }
+
+        .nav-label {
+            color: #3b2a18;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-sep {
+            color: #3b2a18;
+            opacity: 0.6;
+            font-weight: bold;
         }
 
         nav ul li a:hover {
@@ -96,6 +112,16 @@
             margin-top: 0;
         }
 
+        .section-title {
+            color: chocolate;
+            margin-top: 0;
+        }
+
+        .subtle {
+            color: #333;
+        }
+
+
         .banner {
             margin: auto;
             width: 80%;
@@ -110,6 +136,22 @@
 
         .banner strong {
             color: chocolate;
+        }
+
+        .top-banner {
+            width: 100%;
+            height: 26vh;
+            background: url("../banBg.png") center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: auto;
+            filter: drop-shadow(0 0 6px rgba(139, 69, 19, 0.6));
         }
 
         footer {
@@ -135,6 +177,9 @@
             .content-box {
                 width: 90%;
             }
+            nav ul {
+                gap: 12px;
+            }
         }
 
         .highlight-box {
@@ -147,18 +192,92 @@
     </style>
 </head>
 <body>
+    <div class="top-banner">
+        <img class="hero-logo" src="../mainLogo.png" alt="Linux Day Logo">
+    </div>
     <nav>
-        <a href="index.html">
-            <img src="logo.png" alt="Site Logo">
+        <a href="../index.html">
+            <img src="../logo.png" alt="Site Logo">
         </a>
         <ul>
+            <li class="nav-label">Theory</li>
             <li><a href="page1.html">Biography</a></li>
-            <li><a href="page2.html">The idealogy</a></li>
+            <li><a href="page2.html">The ideology</a></li>
             <li><a href="page3.html">Comparison</a></li>
             <li><a href="page4.html">The Variety</a></li>
             <li><a href="page5.html">Uses</a></li>
+            <li class="nav-sep">|</li>
+            <li class="nav-label">Terminal</li>
+            <li><a href="page6.html#terminal">Terminal</a></li>
+            <li><a href="page6.html#commands">Commands</a></li>
+            <li><a href="page6.html#try-it">Try it</a></li>
         </ul>
     </nav>
+
+    <div class="content-box" id="linux">
+        <h1 class="section-title">Linux and Its Terminal</h1>
+        <p>Linux is a free and open source operating system kernel. When it is combined with tools and a desktop, it becomes a full operating system called a distribution (distro).</p>
+        <p class="subtle">Linux is important in IT because it is stable, secure, and easy to automate. Many companies use it to run servers and cloud services.</p>
+        <h2>Why Linux matters in IT</h2>
+        <ul>
+            <li><strong>Reliability:</strong> Systems can run for months without rebooting.</li>
+            <li><strong>Security:</strong> Permissions and open code help reduce risks.</li>
+            <li><strong>Freedom:</strong> You can study, modify, and share the software.</li>
+            <li><strong>Automation:</strong> The terminal makes repetitive tasks fast.</li>
+        </ul>
+    </div>
+
+    <div class="banner">Where Linux is used in real life</div>
+
+    <div class="grid">
+        <div class="grid-box">
+            <h3>Servers</h3>
+            <p>Most websites and online services run on Linux because it is stable and efficient.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Cybersecurity</h3>
+            <p>Security professionals use Linux tools for testing, monitoring, and defense.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Programming</h3>
+            <p>Developers like Linux because it is fast, flexible, and has powerful tools.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Cloud Systems</h3>
+            <p>Platforms like AWS and Google Cloud rely on Linux to run virtual machines.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Embedded Devices</h3>
+            <p>Routers, smart TVs, and small devices often run lightweight Linux.</p>
+        </div>
+        <div class="grid-box">
+            <h3>Supercomputers</h3>
+            <p>Linux powers the fastest computers used in science and research.</p>
+        </div>
+    </div>
+
+    <div class="content-box" id="open-source">
+        <h2 class="section-title">What open source means</h2>
+        <p>Open source means the code is public. Anyone can read it, learn from it, and improve it. This creates trust and fast innovation.</p>
+        <div class="grid" style="width: 100%; margin: 20px 0;">
+            <div class="grid-box">
+                <h3>Advantages of open source</h3>
+                <ul>
+                    <li>Transparent: bugs can be found quickly.</li>
+                    <li>Flexible: you can customize the system.</li>
+                    <li>Community support: many people share solutions.</li>
+                </ul>
+            </div>
+            <div class="grid-box">
+                <h3>Compared to proprietary systems</h3>
+                <ul>
+                    <li>Closed code cannot be inspected.</li>
+                    <li>Licenses can be expensive.</li>
+                    <li>Users have fewer options to modify the system.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
     <div class="content-box">
         <h1>The Impact of Linux and Open Source Beyond Desktop</h1>
